@@ -19,7 +19,7 @@ export const nav = [
   { id: "intro", label: "Intro" },
   { id: "toolkit", label: "Toolkit" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Domains" },
   { id: "automation", label: "Automation" },
   { id: "philosophy", label: "Philosophy" },
   { id: "contact", label: "Contact" },
@@ -71,131 +71,95 @@ export const experience = [
   },
 ];
 
-export const categories = ["All", "Fintech", "Mobile", "Web", "Automation", "UAT", "Enterprise"] as const;
-export type Category = (typeof categories)[number];
+export const domains = [
+  {
+    index: "01",
+    title: "Fintech & digital banking",
+    summary: "Payment gateways, cooperative and rural banking platforms, and a savings and loan mobile app.",
+    focus: ["Payment gateway flows", "Regression & functional testing", "Authentication", "Financial data accuracy", "Weak-network reliability", "Privacy compliance"],
+  },
+  {
+    index: "02",
+    title: "E-wallets & payments",
+    summary: "Wallet and micro-transaction apps, validated end to end and across user roles.",
+    focus: ["Micro-transaction flows", "API integrations", "High-volume edge cases", "User-role validation", "Defect reporting"],
+  },
+  {
+    index: "03",
+    title: "Web & enterprise",
+    summary: "Recruitment and talent management platforms, tested through UAT and functional testing.",
+    focus: ["User acceptance testing", "Recruitment workflows", "Application tracking", "Data validation", "UX consistency"],
+  },
+];
 
-export type Project = {
+// Client and product names are left out for confidentiality.
+export type CaseStudy = {
   slug: string;
   name: string;
   index: string;
+  company: string;
+  domain: string;
   summary: string;
+  role: string;
   outcome: string;
-  categories: Exclude<Category, "All">[];
   tags: string[];
   focus: string[];
-  featuredCase?: boolean;
-  company?: string;
-  role?: string;
 };
 
-export const projects: Project[] = [
+export const caseStudies: CaseStudy[] = [
   {
-    slug: "traxionpay",
-    company: "TraxionTech",
-    role: "Automated the end-to-end payment gateway flows and brought down regression cycle time.",
-    name: "TraxionPay",
+    slug: "payment-gateway",
+    name: "Payment gateway",
     index: "01",
+    company: "TraxionTech",
+    domain: "Fintech / Web",
     summary: "End-to-end automation for payment gateway flows.",
+    role: "Automated the end-to-end payment gateway flows and brought down regression cycle time.",
     outcome: "Cut regression cycle time by 40% and caught critical transaction bugs before production.",
-    categories: ["Fintech", "Web", "Automation"],
     tags: ["Fintech", "Automation", "Web"],
     focus: ["Payment gateway flows", "End-to-end automation", "Regression cycle time"],
-    featuredCase: true,
   },
   {
-    slug: "digicoop",
-    company: "TraxionTech",
-    role: "Delivered full regression and functional coverage for the platform ahead of launch.",
-    name: "DigiCOOP",
+    slug: "digital-banking",
+    name: "Digital banking",
     index: "02",
+    company: "TraxionTech",
+    domain: "Fintech / Web / Mobile",
     summary: "Full regression and functional coverage for a cooperative digital banking platform.",
+    role: "Delivered full regression and functional coverage for the platform ahead of launch.",
     outcome: "Reported zero critical defects at launch.",
-    categories: ["Fintech", "Web", "Mobile"],
     tags: ["Fintech", "Web", "Mobile"],
     focus: ["Regression testing", "Functional testing", "Digital banking"],
-    featuredCase: true,
   },
   {
-    slug: "micropay",
-    company: "TraxionTech",
-    role: "Validated micro-transaction flows and API integrations, using Postman for API checks.",
-    name: "MicroPay",
+    slug: "e-wallet",
+    name: "E-wallet",
     index: "03",
+    company: "TraxionTech",
+    domain: "Fintech / E-wallet",
     summary: "Validated micro-transaction flows and API integrations.",
+    role: "Validated micro-transaction flows and API integrations, using Postman for API checks.",
     outcome: "Found and resolved edge-case failures in high-volume scenarios.",
-    categories: ["Fintech"],
     tags: ["Fintech", "API Testing", "Postman"],
     focus: ["Micro-transaction flows", "API integrations", "High-volume edge cases"],
-    featuredCase: true,
   },
   {
-    slug: "bibo-super-app",
-    company: "TraxionTech",
-    role: "Ran cross-platform mobile testing and set up the structured UAT process.",
-    name: "BIBO Super App",
+    slug: "super-app",
+    name: "Super app",
     index: "04",
+    company: "TraxionTech",
+    domain: "Mobile / UAT",
     summary: "Cross-platform mobile testing for a multi-service app.",
+    role: "Ran cross-platform mobile testing and set up the structured UAT process.",
     outcome: "Set up a structured UAT process that significantly reduced post-release defects.",
-    categories: ["Mobile", "UAT"],
     tags: ["Mobile", "UAT", "Regression"],
     focus: ["Cross-platform mobile testing", "Structured UAT process", "Regression"],
-    featuredCase: true,
-  },
-  {
-    slug: "talent-point",
-    name: "Talent Point",
-    index: "05",
-    summary: "UAT for an internal talent management platform.",
-    outcome: "Verified recruitment workflows and data accuracy.",
-    categories: ["Web", "UAT", "Enterprise"],
-    tags: ["Web", "UAT", "Enterprise"],
-    focus: ["User acceptance testing", "Recruitment workflows", "Data accuracy"],
-  },
-  {
-    slug: "rbpay",
-    name: "RBPay",
-    index: "06",
-    summary: "Test plans for rural banking payments.",
-    outcome: "Focused on reliability under weak network conditions.",
-    categories: ["Fintech", "Mobile"],
-    tags: ["Fintech", "Mobile", "Manual"],
-    focus: ["Test planning", "Rural banking payments", "Weak network reliability"],
-  },
-  {
-    slug: "psslai-mobile-app",
-    name: "PSSLAI Mobile App",
-    index: "07",
-    summary: "Mobile app for a savings and loan association.",
-    outcome: "Checked authentication, financial data accuracy, and privacy compliance.",
-    categories: ["Mobile", "Fintech", "UAT"],
-    tags: ["Mobile", "Fintech", "UAT"],
-    focus: ["Authentication", "Financial data accuracy", "Privacy compliance"],
-  },
-  {
-    slug: "mannypay",
-    name: "MannyPay",
-    index: "08",
-    summary: "Mobile app validated across user roles.",
-    outcome: "A detailed defect report improved stability before launch.",
-    categories: ["Mobile", "Fintech"],
-    tags: ["Mobile", "Fintech", "Manual"],
-    focus: ["Authentication", "Financial data across user roles", "Defect reporting"],
-  },
-  {
-    slug: "jobsite",
-    name: "Jobsite",
-    index: "09",
-    summary: "Functional testing of recruitment and application tracking.",
-    outcome: "Identified UX inconsistencies and data validation gaps before go-live.",
-    categories: ["Web", "UAT", "Enterprise"],
-    tags: ["Web", "UAT", "Enterprise"],
-    focus: ["Functional testing", "Application tracking", "Data validation"],
   },
 ];
 
 export const stats = [
   { value: "4+", label: "Years in QA" },
-  { value: String(projects.length), label: "Projects tested" },
+  { value: String(domains.length), label: "Domains tested" },
   { value: "2", label: "Companies" },
   { value: "2", label: "Awards" },
 ];

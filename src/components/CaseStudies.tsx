@@ -1,11 +1,9 @@
 import { Check } from "lucide-react";
-import { projects, type Project } from "@/data/content";
+import { caseStudies, type CaseStudy } from "@/data/content";
 import { Tilt } from "./Interactive";
 import { Parallax, Reveal, SectionHeading } from "./Motion";
 
-const cases = projects.filter((p) => p.featuredCase);
-
-function ReportCard({ project }: { project: Project }) {
+function ReportCard({ project }: { project: CaseStudy }) {
   return (
     <Tilt max={4}>
       <div className="relative overflow-hidden border border-line bg-charcoal">
@@ -55,22 +53,18 @@ export function CaseStudies() {
     <section id="case-studies" className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-36" aria-labelledby="cases-title">
       <SectionHeading id="cases-title" eyebrow="05 — Case studies" title="Four projects," accent="in depth." />
       <div className="space-y-20 md:space-y-28">
-        {cases.map((c, i) => (
+        {caseStudies.map((c, i) => (
           <article key={c.slug} className="grid items-center gap-10 md:grid-cols-12 md:gap-10">
             <div className={`md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
               <Reveal>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-lime">Case {c.index}</p>
                 <h3 className="mt-3 font-display text-5xl md:text-7xl">{c.name}</h3>
                 <p className="mt-4 font-mono text-xs uppercase tracking-wider text-mute">
-                  {c.company} · {c.categories.join(" / ")}
+                  {c.company} · {c.domain}
                 </p>
                 <p className="mt-5 max-w-lg text-lg text-mute">{c.summary}</p>
-                {c.role && (
-                  <>
-                    <h4 className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-mute">What I did</h4>
-                    <p className="mt-3 max-w-lg text-lg">{c.role}</p>
-                  </>
-                )}
+                <h4 className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-mute">What I did</h4>
+                <p className="mt-3 max-w-lg text-lg">{c.role}</p>
                 <h4 className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-mute">Outcome</h4>
                 <p className="mt-3 max-w-lg border-l-2 border-lime pl-4 font-display text-2xl leading-snug md:text-3xl">
                   {c.outcome}

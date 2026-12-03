@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { projects } from "@/data/content";
+import { domains } from "@/data/content";
 
 // Focus areas taken from the projects and experience on the site.
 const suites = [
@@ -66,7 +66,7 @@ export function HeroTerminal() {
         </ul>
 
         <div className={`mt-2 flex items-center justify-between border-t border-line pt-4 transition-opacity duration-300 ${show(TOTAL_STEPS)}`}>
-          <span className="text-mute">{projects.length} projects tested</span>
+          <span className="text-mute">{domains.length} domains tested</span>
           <span className="text-lime">
             status: PASS
             <span className="ml-1 inline-block h-3 w-1.5 translate-y-0.5 animate-pulse bg-lime motion-reduce:animate-none" />
